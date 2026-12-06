@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thomas Dubleumortier, portfolio</title>
+<meta name="description" content="Développeur gameplay C++ et Unreal Engine 5. Stage de 6 mois à partir de mars 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--stone:#35312f;--ink:#211d1b;--paper:#fffaf4;--orange:#f0a566;--blue:#93c4e8;--lime:#c9df7b;--pink:#e6a3e8;--forest:#0c2526;--mist:#c3cad0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,84px);font-weight:700}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:700}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,header :focus-visible{outline-color:#fff}
+.band{position:relative;padding:clamp(52px,7vw,96px) max(5vw,16px) clamp(60px,8vw,108px)}
+.band::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:inherit;-webkit-mask:var(--hex) 50% 0/56px 16px repeat-x;mask:var(--hex) 50% 0/56px 16px repeat-x;--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 16'%3E%3Cpath d='M0 16 28 0l28 16z'/%3E%3C/svg%3E")}
+.in{max-width:1240px;margin:auto;display:grid;gap:clamp(28px,4vw,48px)}
+.dark{color:var(--paper)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.txt{display:grid;gap:18px;justify-items:start}
+.meta{font-weight:600}
+b{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:2px solid currentColor;background:none;color:inherit;font:600 16px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);padding-inline:28px;border-inline:0;background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:hover{background:#000}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:0;text-decoration:underline;text-decoration-thickness:3px}
+.btn.lite{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.btn.lite:hover{background:#ffbd84}
+header{color:var(--paper);padding:18px max(5vw,16px) clamp(24px,3vw,38px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;max-width:1240px;margin:0 auto clamp(22px,4vw,46px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+#lang{margin-left:auto;min-height:44px;min-width:92px;background:none;border:1px solid #8b837e;color:inherit;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer;padding:0 14px}
+#lang:hover{background:#4a4441}
+.top{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,5vw,64px);align-items:end}
+.top p{font-size:19px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+figure{margin:0;position:relative}
+figcaption{margin-top:10px;font-size:15px;line-height:1.45}
+.hero video{height:min(58vh,600px);min-height:300px;object-fit:cover}
+.hero figcaption{position:absolute;left:max(5vw,16px);bottom:34px;margin:0;background:var(--stone);color:#fff;padding:6px 14px;max-width:calc(100% - 150px - 5vw)}
+.pp{position:absolute;right:12px;top:12px;min-height:44px;min-width:84px;border:0;background:var(--stone);color:#fff;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.pp:hover{background:#000}
+.pp.under{position:static;margin-top:12px;border:1px solid #8b837e}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;border-top:2px solid var(--ink)}
+.figs div{padding:14px 12px 0 0;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.figs dd{margin:0;font:700 clamp(34px,4vw,50px)/1 "Chakra Petch",system-ui,sans-serif}
+.figs dt{font-size:15px;line-height:1.35;margin-top:6px}
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,72px)}
+.sys h3{margin-bottom:8px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shots img{aspect-ratio:16/9;object-fit:cover;object-position:0 50%}
+canvas{display:block;width:100%;touch-action:manipulation;cursor:pointer;background:var(--mist)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px}
+.ctl output{font-weight:600;flex:1 1 260px}
+.ctl label{display:flex;gap:10px;align-items:center;font-weight:600}
+.ctl input{width:104px;min-height:46px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;padding:0 10px;border-radius:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:0;font-size:15px}
+.key li{display:flex;align-items:center;gap:8px}
+.key li{filter:drop-shadow(0 0 .5px #211d1b)}
+.key i{width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#run{display:block;width:100%;height:330px}
+#run text{font:500 14px Figtree,system-ui,sans-serif;fill:#e9f2ea;text-anchor:middle;paint-order:stroke;stroke:var(--forest);stroke-width:6px}
+.wire{list-style:none;margin:0;padding:20px 0;display:grid;gap:10px;font-size:15px;border-inline:4px solid currentColor}
+.wire li{display:grid;gap:3px;padding:0 18px}
+.wire code{font:500 14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.wire i{display:block;height:2px;background:currentColor;position:relative}
+.wire i::after{content:"";position:absolute;right:0;top:-5px;border:6px solid transparent;border-left-color:currentColor;border-right:0}
+.wire .b{text-align:right}
+.wire .b i::after{right:auto;left:0;border:6px solid transparent;border-right-color:currentColor;border-left:0}
+.ends{display:flex;justify-content:space-between;font:600 18px "Chakra Petch",system-ui,sans-serif;margin-bottom:8px}
+.faery{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.faery>figure img{max-height:640px;object-fit:cover}
+.pan{overflow-x:auto}
+.pan img{min-width:1120px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,56px)}
+.cols h3{margin-bottom:12px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mail{font:600 clamp(19px,3.4vw,36px)/1.2 "Chakra Petch",system-ui,sans-serif;overflow-wrap:anywhere}
+footer .in{gap:26px;justify-items:start}
+@media(max-width:600px){.faery{grid-template-columns:minmax(0,1fr)}.faery>figure img{max-height:420px;object-position:50% 45%}}
+@media(max-width:860px){nav{gap:4px 12px}.two,.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav{gap:0 12px}.sys,.shots,.cols{grid-template-columns:minmax(0,1fr)}.hero video{height:44vh}.hero figcaption{position:static;max-width:none;padding:10px max(5vw,16px) 34px}.top p{font-size:17px}#run{height:640px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Navigation">
+    <a href="#jam" data-en="Game jam">Game jam</a>
+    <a href="#roguelite">Roguelite</a>
+    <a href="#unity">Unity</a>
+    <a href="#java">Java</a>
+    <a href="#reseau" data-en="Networking">Réseau</a>
+    <a href="#multi">Multi</a>
+    <a href="#parcours" data-en="Background">Parcours</a>
+    <a href="#contact">Contact</a>
+    <button id="lang" type="button" lang="en">English</button>
+  </nav>
+  <div class="top">
+    <h1>Thomas Dubleumortier</h1>
+    <div class="txt">
+      <p data-en="<b>C++ gameplay programmer</b> on <b>Unreal Engine 5</b>, final-year Master's student in computer science. Looking for a <b>6-month internship</b> from <b>March 2027</b>."><b>Développeur gameplay C++</b> sur <b>Unreal Engine 5</b>, en Master 2 Informatique. Je cherche un <b>stage de 6 mois</b> à partir de <b>mars 2027</b>.</p>
+      <div class="row"><a class="btn lite" href="#contact" data-en="Contact me">Me contacter</a><a href="https://github.com/Zyre28">github.com/Zyre28</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<figure class="hero">
+  <video src="media/carte.mp4" poster="media/carte.jpg" muted loop playsinline preload="none" aria-label="Survol de la carte hexagonale du jeu"></video>
+  <button class="pp" type="button">Pause</button>
+  <figcaption data-en="Map from my latest game, filmed in the engine">La carte de mon dernier jeu, filmée dans le moteur</figcaption>
+</figure>
+
+<section class="band" id="jam" style="background:var(--orange)"><div class="in">
+  <div class="two">
+    <div class="txt">
+      <h2 data-en="Hold the corridor, expand into the fog">Tenir le couloir, s'étendre dans la brume</h2>
+      <p class="meta" data-en="Unreal Engine 5.8, C++. Master's game jam, team of two, two weeks, November 2026.">Unreal Engine 5.8, C++. Game jam du Master, à deux, en deux semaines, novembre 2026.</p>
+      <p data-en="A <b>strategy game</b> seen from above. In front, <b>waves of insects</b> come down a corridor. Behind, you explore a <b>hexagonal map</b> to find resources, new allies and <b>four hidden pylons</b>. Winning takes both: survive the last wave and control the pylons.">Un <b>jeu de stratégie</b> en vue du dessus. Devant, des <b>vagues d'insectes</b> descendent un couloir. Derrière, on explore une <b>carte hexagonale</b> pour trouver des ressources, de nouveaux alliés et <b>quatre pylônes cachés</b>. Pour gagner, il faut les deux : survivre à la dernière vague et contrôler les pylônes.</p>
+    </div>
+    <figure>
+      <video src="media/combat.mp4" poster="media/combat.jpg" muted loop playsinline preload="none" aria-label="Combat entre les alliés et une vague d'insectes"></video>
+      <button class="pp" type="button">Pause</button>
+      <figcaption data-en="Wave 14, replayed with a free camera. Allied units still use placeholder shapes.">Vague 14, rejouée avec une caméra libre. Les unités alliées ont encore des formes provisoires.</figcaption>
+    </figure>
+  </div>
+  <dl class="figs">
+    <div><dt data-en="scripted waves">vagues scriptées</dt><dd>22</dd></div>
+    <div><dt data-en="fronts to defend">fronts à défendre</dt><dd>2</dd></div>
+    <div><dt data-en="allies and domes to place">alliés et dômes à placer</dt><dd>10</dd></div>
+    <div><dt data-en="buildings">bâtiments</dt><dd>7</dd></div>
+    <div><dt data-en="kinds of discovery site">types de sites à découvrir</dt><dd>14</dd></div>
+    <div><dt>biomes</dt><dd>7</dd></div>
+  </dl>
+  <div class="sys">
+    <div><h3 data-en="Content lives in data">Le contenu est dans les données</h3><p data-en="One C++ class per family, and each unit, building or wave is a <b>DataAsset</b>. Adding an enemy or rebalancing a wave needs <b>no recompile</b>.">Une classe C++ par famille ; chaque unité, bâtiment ou vague est un <b>DataAsset</b>. Ajouter un ennemi ou rééquilibrer une vague se fait <b>sans recompiler</b>.</p></div>
+    <div><h3 data-en="Units that choose their target">Des unités qui choisissent leur cible</h3><p data-en="A small <b>C++ state machine</b> (wait, move, attack) shared by both sides. Targets come from a <b>registry of living entities</b>, filtered by front and by ground or air.">Une petite <b>machine à états en C++</b> (attendre, avancer, attaquer), commune aux deux camps. Les cibles viennent d'un <b>registre des entités en vie</b>, filtré par front et par couche, sol ou air.</p></div>
+    <div><h3 data-en="Effects that never stack up">Des effets qui ne s'empilent pas</h3><p data-en="Slows, poison and boosts are short statuses that their source keeps refreshing. <b>The strongest one wins</b>, so ten domes don't freeze a wave.">Ralentissements, poison et bonus sont des états courts, que leur source rafraîchit. <b>Le plus fort l'emporte</b> : dix dômes ne figent pas une vague.</p></div>
+    <div><h3 data-en="A map that repeats on demand">Une carte qu'on peut rejouer</h3><p data-en="Rivers, biomes and sites all come from <b>one seed</b>. The same seed always gives the same map, which makes bugs and balance <b>reproducible</b>.">Rivières, biomes et sites viennent d'<b>une seule seed</b>. La même seed redonne toujours la même carte, donc les bugs et l'équilibrage sont <b>reproductibles</b>.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--lime)"><div class="in">
+  <div class="txt">
+    <h2 data-en="Try it: find the three pylons">À vous : trouvez les trois pylônes</h2>
+    <p data-en="A small web version of the game's map. <b>Click a visible tile</b> to build an outpost: it clears the fog within three tiles. Not on water.">Une petite version web de la carte du jeu. <b>Cliquez sur une case visible</b> pour poser un avant-poste : il dissipe le brouillard à trois cases autour. Pas sur l'eau.</p>
+  </div>
+  <div>
+    <canvas id="hex" tabindex="0" role="application" aria-label="Carte hexagonale : flèches pour viser, Entrée pour construire"></canvas>
+    <div class="ctl">
+      <output id="say" aria-live="polite"></output>
+      <label for="seed">Seed <input id="seed" type="number" min="1" max="99999" value="1337"></label>
+      <button class="btn" id="again" type="button" data-en="Restart">Recommencer</button>
+      <button class="btn" id="fresh" type="button" data-en="New map">Nouvelle carte</button>
+    </div>
+  </div>
+  <ul class="key">
+    <li><i style="background:#c3df6f"></i><span data-en="Plain">Plaine</span></li><li><i style="background:#4fae4d"></i><span data-en="Forest">Forêt</span></li><li><i style="background:#cdbfb6"></i><span data-en="Cave">Grotte</span></li><li><i style="background:#7db9e6"></i><span data-en="River">Rivière</span></li><li><i style="background:#e6a3e8"></i><span data-en="Marsh, where pylons hide">Marais, où se cachent les pylônes</span></li>
+  </ul>
+</div></section>
+
+<section class="band dark" style="background:var(--stone)"><div class="in">
+  <figure>
+    <video src="media/creatures.mp4" poster="media/creatures.jpg" muted loop playsinline preload="none" aria-label="Sept créatures et un robot qui marchent sur des cases hexagonales"></video>
+    <button class="pp under" type="button">Pause</button>
+  </figure>
+  <div class="sys">
+    <h2 data-en="What comes down the corridor">Ce qui descend le couloir</h2>
+    <div class="txt"><p data-en="Fast insects, heavy shells, flyers that only some allies can hit, and a caterpillar as the wave 10 boss. <b>Each enemy has its role</b>, and the waves combine them.">Des insectes rapides, des carapaces lourdes, des volants que seuls certains alliés peuvent toucher, et une chenille en boss à la vague 10. <b>Chaque ennemi a son rôle</b>, et les vagues les combinent.</p>
+    <p style="font-size:15px" data-en="I integrated the models and animations into the game; I did not make them.">J'ai intégré les modèles et les animations au jeu, je n'en suis pas l'auteur.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="roguelite" style="background:var(--forest)"><div class="in">
+  <div class="two">
+    <div class="txt">
+      <h2 data-en="A roguelite where you draft your plants">Un roguelite où l'on choisit ses plantes</h2>
+      <p class="meta" data-en="Unreal Engine 5.7, C++. First-year Master's project, team of two, April to June 2026.">Unreal Engine 5.7, C++. Projet de Master 1, à deux, d'avril à juin 2026.</p>
+      <p data-en="A lane <b>tower defense</b> inspired by <b>Plants vs. Zombies</b>, reworked as a <b>roguelite</b>. You pick a path on a branching map, choose your plant cards before each fight, then unlock or improve plants between levels.">Un <b>tower defense</b> en lignes inspiré de <b>Plants vs. Zombies</b>, repensé en <b>roguelite</b>. On choisit sa route sur une carte à embranchements, ses cartes de plantes avant chaque combat, puis on débloque ou améliore des plantes entre les niveaux.</p>
+      <p data-en="In the code: <b>7 plants and 6 enemies</b> built on shared base classes, piercing and slowing projectiles, <b>15 interface widgets driven from C++</b>, three save slots. I wrote <b>15 of the 18 commits</b>.">Dans le code : <b>7 plantes et 6 ennemis</b> sur des classes de base communes, des projectiles perçants ou ralentissants, <b>15 widgets d'interface pilotés en C++</b>, trois sauvegardes. J'ai fait <b>15 des 18 commits</b>.</p>
+      <p data-en="The sprites are <b>placeholders</b>: the work went into <b>the gameplay and the code</b>.">Les sprites sont des <b>placeholders</b> : le travail a porté sur <b>le gameplay et le code</b>.</p>
+      <a href="https://github.com/Zyre28/Ter_TowerDefense" data-en="See the code on GitHub">Voir le code sur GitHub</a>
+    </div>
+    <figure><img src="media/ter-carte.jpg" width="1600" height="749" alt="Carte de run : trois branches de salles dans une forêt sombre"><figcaption data-en="The run map in the game">La carte de run dans le jeu</figcaption></figure>
+  </div>
+  <div class="shots">
+    <figure><img src="media/ter-card.jpg" width="1000" height="561" loading="lazy" alt="Carte Plant Wall à débloquer"><figcaption data-en="Unlocking a plant">Déblocage d'une plante</figcaption></figure>
+    <figure><img src="media/ter-refuge.jpg" width="1000" height="561" loading="lazy" alt="Refuge en forêt, avec un arbre en pixel art"><figcaption data-en="A refuge between two fights">Un refuge entre deux combats</figcaption></figure>
+    <figure><img src="media/ter-combat.jpg" width="1100" height="560" loading="lazy" alt="Grille de combat dans l'herbe, avec la barre de plantes"><figcaption data-en="The combat grid. The cube stands in for an enemy.">La grille de combat. Le cube remplace un ennemi.</figcaption></figure>
+  </div>
+  <div>
+    <div class="sys" style="align-items:end">
+      <div><h3 data-en="How a run is generated">Comment une run est générée</h3><p data-en="<b>Same rules as the C++ code</b>: three paths of varying length, one reward after every two fights, then a shared campfire and a final fight."><b>Les mêmes règles que le code C++</b> : trois chemins de longueur variable, une récompense tous les deux combats, puis un feu de camp et un combat final communs.</p></div>
+      <div><button class="btn lite" id="reroll" type="button" data-en="Generate a run">Générer une run</button></div>
+    </div>
+    <svg id="run" role="img" aria-label="Carte de run générée"></svg>
+  </div>
+</div></section>
+
+<section class="band dark" id="unity" style="background:#2a0a4f"><div class="in">
+  <div class="faery">
+    <figure><img src="media/faery-jaquette.jpg" width="900" height="1270" loading="lazy" alt="Jaquette de Captured faery : une fée enfermée dans une cage, au-dessus d'une foule"></figure>
+    <div class="txt">
+      <h2 data-en="Captured faery: photograph the scenery, put it back elsewhere">Captured faery : photographier le décor, le reposer ailleurs</h2>
+      <p class="meta" data-en="Unity 6, C#. Code Game Jam 2026, team of seven, January 2026. Theme: “Fête des clics” (a party of clicks).">Unity 6, C#. Code Game Jam 2026, en équipe de sept, janvier 2026. Thème : « Fête des clics ».</p>
+      <p data-en="A <b>2D puzzle platformer</b>. <b>Photograph an object</b> and it vanishes into your album. Take it out wherever you like, use it as a step, and reach the caged faery. Keys, sticky glue and bouncy bellies get in the way or help you along.">Un jeu de <b>plateforme et de réflexion en 2D</b>. <b>On photographie un objet</b>, il disparaît dans l'album. On le ressort où l'on veut, on s'en fait une marche, et on rejoint la fée en cage. Des clés, de la colle et des ventres rebondissants compliquent ou facilitent le chemin.</p>
+      <p data-en="I worked on the levels: <b>five test levels</b> with their scenery, built with <b>tilemaps</b> and the team's prefabs, then the scenery of <b>level 2 in the final game</b>.">J'ai travaillé sur les niveaux : <b>cinq niveaux d'essai</b> avec leur habillage, montés avec des <b>tilemaps</b> et les prefabs de l'équipe, puis le décor du <b>niveau 2 du jeu final</b>.</p>
+      <a class="btn lite" href="https://nkrz.itch.io/captured-faery" data-en="Download the game on itch.io">Télécharger le jeu sur itch.io</a>
+    </div>
+  </div>
+  <div>
+    <div class="shots">
+      <figure><img src="media/faery-niveau2.jpg" width="1200" height="675" loading="lazy" alt="Niveau 2 : une clé, une porte rouge et la fée en cage"><figcaption data-en="Level 2 in the final game">Le niveau 2 du jeu final</figcaption></figure>
+      <figure><img src="media/faery-essai4.jpg" width="1200" height="675" loading="lazy" alt="Niveau d'essai avec deux plateformes, un rat et un ventre rebondissant"><figcaption data-en="Test level: a rat, and cans to photograph">Niveau d'essai : un rat, et des canettes à photographier</figcaption></figure>
+      <figure><img src="media/faery-essai5.jpg" width="1200" height="675" loading="lazy" alt="Niveau d'essai tout en hauteur, sur de longs piliers roses"><figcaption data-en="Test level built on heights">Niveau d'essai en hauteur</figcaption></figure>
+    </div>
+    <p style="font-size:15px;margin-top:14px" data-en="Images rebuilt from the Unity scenes, without the game's lighting.">Images reconstituées à partir des scènes Unity, sans l'éclairage du jeu.</p>
+  </div>
+</div></section>
+
+<section class="band dark" id="java" style="background:#10285f"><div class="in">
+  <div class="two">
+    <div class="txt">
+      <h2 data-en="Aqua Escape: a mermaid, a maze, a boss">Aqua Escape : une sirène, un labyrinthe, un boss</h2>
+      <p class="meta" data-en="Java, libGDX. Second-year university project, team of three, May 2024. Our very first game prototype.">Java, libGDX. Projet de licence 2, à trois, mai 2024. Notre tout premier prototype de jeu.</p>
+      <p data-en="You play a mermaid escaping an <b>underwater maze</b>, in a <b>shoot 'em up</b> inspired by Scramble. The screen scrolls on its own, and <b>touching a wall is fatal</b>. You shoot straight ahead or drop bombs on turtles, sawfish, and jellyfish that shoot upwards as you get close.">On joue une sirène qui s'échappe d'un <b>labyrinthe sous-marin</b>, dans un <b>shoot'em up</b> inspiré de Scramble. L'écran défile tout seul, et <b>toucher un mur est mortel</b>. On tire droit devant ou on lâche des bombes sur des tortues, des poissons-scies et des méduses qui remontent d'un coup à notre approche.</p>
+      <p data-en="Each level has a <b>golden strawberry</b>. Carry it to the exit without taking a hit and you gain health for good. The third level scrolls upwards, then ends with a <b>three-phase boss</b> that fills the screen with rockets and lightning.">Chaque niveau contient une <b>fraise dorée</b>. Si on la porte jusqu'à la sortie sans prendre un seul coup, on gagne de la vie pour de bon. Le troisième niveau défile vers le haut, puis se termine par un <b>boss en trois phases</b>, qui remplit l'écran de roquettes et d'éclairs.</p>
+      <a href="https://github.com/Darkbriks/L2_LOO_Projet_2" data-en="See the code on GitHub">Voir le code sur GitHub</a>
+    </div>
+    <figure>
+      <video src="media/aqua.mp4" poster="media/aqua.jpg" muted loop playsinline preload="none" aria-label="Une sirène se faufile entre des piliers sous l'eau, puis affronte un vaisseau"></video>
+      <button class="pp" type="button">Pause</button>
+      <figcaption data-en="Levels 2 and 3, then the boss. The graphics come from asset packs.">Les niveaux 2 et 3, puis le boss. Les graphismes viennent de packs.</figcaption>
+    </figure>
+  </div>
+  <div class="sys">
+    <div><h3 data-en="A map split into chunks">Une carte découpée en chunks</h3><p data-en="Each level is made of <b>chunks of 50 by 50 tiles</b>, drawn in text files: one character, one tile. As the screen scrolls, a chunk is <b>read, then displayed, then given its collisions</b>. Once behind the player, it is <b>unloaded</b>.">Chaque niveau est fait de <b>chunks de 50 tuiles sur 50</b>, dessinés dans des fichiers texte : un caractère, une tuile. Au fil du défilement, un chunk est <b>lu, puis affiché, puis reçoit ses collisions</b>. Une fois dépassé, il est <b>déchargé</b>.</p></div>
+    <div><h3 data-en="Less work per frame">Moins de calculs par image</h3><p data-en="The game updates <b>at most two chunks per frame</b>, to spread the work out. Only tiles <b>next to open water</b> get a collider: the inside of the rock costs nothing in collision checks.">Le jeu met à jour <b>deux chunks au plus par image</b>, pour étaler le travail. Seules les tuiles <b>au contact de l'eau</b> ont une collision : l'intérieur de la roche ne coûte rien en tests de collision.</p></div>
+  </div>
+  <figure>
+    <div class="pan" tabindex="0" role="group" aria-label="Plan du niveau 2, à faire défiler"><img src="media/aqua-niveau2.jpg" width="2800" height="326" loading="lazy" alt="Le niveau 2 en entier, découpé en sept blocs : des piliers, un tunnel, puis trois galeries"></div>
+    <figcaption data-en="All of level 2. The vertical lines mark its seven chunks.">Le niveau 2 en entier. Les traits verticaux séparent ses sept chunks.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="reseau" style="background:var(--blue)"><div class="in">
+  <div class="two">
+    <div class="txt">
+      <h2 data-en="A quiz server, from socket to session">Un serveur de quiz, du socket à la session</h2>
+      <p class="meta" data-en="QuizNet, C++ on Linux. Group project, first-year Master's, October to December 2025. I wrote the server.">QuizNet, C++ sous Linux. Projet de groupe de Master 1, d'octobre à décembre 2025. J'ai développé le serveur.</p>
+      <p data-en="Clients find the server on the local network over <b>UDP</b>, then keep a <b>TCP</b> connection open. <b>Each client has its own thread</b>. Accounts are saved as JSON, and players create, list and join sessions.">Les clients trouvent le serveur sur le réseau local en <b>UDP</b>, puis gardent une connexion <b>TCP</b> ouverte. <b>Chaque client a son thread</b>. Les comptes sont enregistrés en JSON, et les joueurs créent, listent et rejoignent des sessions.</p>
+    </div>
+    <div>
+      <div class="ends"><span>Client</span><span data-en="Server">Serveur</span></div>
+      <ol class="wire">
+        <li><span>UDP, port 5555</span><code>looking for quiznet servers</code><i></i></li>
+        <li class="b"><code>hello i'm a quiznet server:name:port</code><i></i></li>
+        <li><span data-en="TCP, connection kept open">TCP, connexion gardée ouverte</span><code>POST player/login</code><i></i></li>
+        <li class="b"><code>{"statut":"200","message":"login successful"}</code><i></i></li>
+        <li><code>GET sessions/list</code><i></i></li>
+        <li><code>POST session/join</code><i></i></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="multi" style="background:var(--ink)"><div class="in">
+  <div class="two">
+    <div class="txt">
+      <h2 data-en="A cat-and-mouse game to learn multiplayer">Un chat et souris pour apprendre le multijoueur</h2>
+      <p class="meta" data-en="Unreal Engine 5.8, C++ and Blueprints. Personal project, in progress since October 2026.">Unreal Engine 5.8, C++ et Blueprints. Projet personnel, en cours depuis octobre 2026.</p>
+      <p data-en="One player is the <b>Monster</b> and hunts the others, the <b>Survivors</b>. The Monster sees in first person, the Survivors in third person. I am making this game to learn how multiplayer works in Unreal: <b>sessions, client and server, replication</b>.">Un joueur est le <b>Monstre</b> et chasse les autres, les <b>Survivants</b>. Le Monstre voit en première personne, les Survivants en troisième. Je développe ce jeu pour apprendre le multijoueur dans Unreal : <b>sessions, client et serveur, réplication</b>.</p>
+      <p data-en="Already there: a menu to <b>host, find and join a game</b> on the local network, showing player count and ping. Once everyone is in, <b>the server picks the Monster at random</b>, replicates the roles and gives each player their character. The rules of the chase are still to come.">Déjà en place : un menu pour <b>héberger, chercher et rejoindre une partie</b> en réseau local, avec le nombre de joueurs et le ping. Quand tout le monde est là, <b>le serveur tire le Monstre au sort</b>, réplique les rôles et donne à chacun son personnage. Les règles de la poursuite restent à faire.</p>
+    </div>
+    <div>
+      <div class="ends"><span>Client</span><span data-en="Host (server)">Hôte (serveur)</span></div>
+      <ol class="wire">
+        <li><span data-en="Looking for a game">Recherche d'une partie</span><code>FindSessions</code><i></i></li>
+        <li class="b"><code>ServerName, CurrentPlayers, Ping</code><i></i></li>
+        <li><code>JoinSession</code><i></i></li>
+        <li class="b"><span data-en="Roles drawn by the server">Rôles tirés par le serveur</span><code>OnRep_AssignedRole</code><i></i></li>
+        <li class="b"><span data-en="Character handed over">Personnage attribué</span><code>PawnClientRestart</code><i></i></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="parcours" style="background:var(--pink)"><div class="in">
+  <div class="txt">
+    <h2 data-en="Background">Parcours</h2>
+    <p data-en="I have been designing and making games <b>since the first year of my Bachelor's</b>. I started with a chess game and a shoot 'em up in Java, then moved on to <b>strategy and puzzle games with Unreal Engine (C++) and Unity</b>. I now want to gain <b>professional experience in a studio</b>.">J'imagine et je crée des jeux <b>depuis ma première année de licence</b>. J'ai commencé par un jeu d'échecs et un shoot'em up en Java, puis je suis passé à des <b>jeux de stratégie et de réflexion sous Unreal Engine (C++) et Unity</b>. Je veux maintenant acquérir une <b>expérience professionnelle en studio</b>.</p>
+  </div>
+  <div class="cols">
+    <div><h3 data-en="Tools I use">Ce que j'utilise</h3><ul>
+      <li>C++, C#, C, Java, Python, JavaScript, SQL, CUDA</li>
+      <li data-en="Unreal Engine 5: C++, Blueprints, UMG, NavMesh, replication">Unreal Engine 5 : C++, Blueprints, UMG, NavMesh, réplication</li>
+      <li data-en="Unity 6 and C#: basics, next on my list">Unity 6 et C# : des bases, que je veux approfondir</li>
+      <li>Git, Git LFS, Rider, CLion, CMake</li></ul></div>
+    <div><h3 data-en="Education">Formation</h3><ul>
+      <li data-en="Master's in Computer Science, Université d'Artois, Lens, 2025 to 2027">Master Informatique, Université d'Artois, Lens, 2025 à 2027</li>
+      <li data-en="Bachelor's in Computer Science with honours (mention Bien), ULCO, 2025">Licence Informatique, mention Bien, ULCO, 2025</li>
+      <li data-en="French: native. English: B2, CLES certificate">Français : langue maternelle. Anglais : B2, certification CLES</li></ul></div>
+    <div><h3 data-en="Also made, also played">Aussi faits, aussi joués</h3><ul>
+      <li data-en="Space Invaders in JavaScript and a sliding puzzle in C++ and Qt">Space Invaders en JavaScript et un taquin en C++ et Qt</li>
+      <li data-en="StarCraft II, Civilization, The Binding of Isaac, Baldur's Gate 3, Pokémon TCG Live">StarCraft II, Civilization, The Binding of Isaac, Baldur's Gate 3, Pokémon JCC Live</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band dark" id="contact" style="background:var(--stone)"><div class="in">
+  <h2 data-en="Available from March 2027, for 6 months">Disponible dès mars 2027, pour 6 mois</h2>
+  <a class="mail" href="mailto:thomas_dubleumortier@hotmail.com">thomas_dubleumortier@hotmail.com</a>
+  <div class="row"><button class="btn lite" id="copy" type="button" data-en="Copy the address">Copier l'adresse</button><a href="https://github.com/Zyre28">github.com/Zyre28</a></div>
+  <p data-en="Based in northern France (Pas-de-Calais). <b>Ready to move</b>, in France or Belgium.">Basé dans le Pas-de-Calais. <b>Mobile en France et en Belgique</b>.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let en=false;
+const T=(f,e)=>en?e:f;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Vidéos : lecture seulement quand elles sont visibles, pause au choix du visiteur
+const label=(v,b)=>b.textContent=v.paused?T('Lire','Play'):'Pause';
+const vids=$$('video').map(v=>({v,b:v.parentNode.querySelector('.pp'),off:still}));
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const o=vids.find(x=>x.v===e.target);if(e.isIntersecting&&!o.off)o.v.play().catch(()=>{});else o.v.pause()}),{threshold:.15});
+vids.forEach(o=>{o.b.onclick=()=>{o.off=!o.v.paused;o.off?o.v.pause():o.v.play().catch(()=>{})};o.v.onplay=o.v.onpause=()=>label(o.v,o.b);label(o.v,o.b);seen.observe(o.v)});
+
+// Carte hexagonale : cases en coordonnées (colonne, ligne), lignes impaires décalées d'une demi-case
+const cv=$('#hex'),cx=cv.getContext('2d'),R3=Math.sqrt(3);
+const COL={plain:'#c3df6f',forest:'#4fae4d',cave:'#cdbfb6',water:'#7db9e6',marsh:'#e6a3e8'};
+let N=0,ROWS=15,S=10,cells=[],core=0,cur=0,posts=[],seed=1337;
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const ax=i=>{const r=i/N|0,c=i%N;return[c-(r-(r&1))/2,r]};
+const dist=(a,b)=>{const[q,r]=ax(a),[p,s]=ax(b);return(Math.abs(q-p)+Math.abs(r-s)+Math.abs(q+r-p-s))/2};
+const near=(i,d)=>cells.map((_,j)=>j).filter(j=>dist(i,j)<=d);
+const claim=i=>{posts.push(i);near(i,3).forEach(j=>cells[j].open=true)};
+const reach=()=>{const ok=new Set(near(core,3)),todo=[...ok];while(todo.length){const i=todo.pop();if(cells[i].b!=='water')near(i,3).forEach(j=>{if(!ok.has(j)){ok.add(j);todo.push(j)}})}return ok};
+function make(){
+  const g=rnd(seed*7919%2147483646+1);for(let k=0;k<5;k++)g();
+  cells=Array.from({length:N*ROWS},()=>({b:'plain',open:false,pyl:false,t:g()}));
+  core=N>>1;cur=core+2*N;posts=[];
+  // 1. Voronoï : des graines, dont une part devient de l'eau
+  const sites=Array.from({length:Math.round(cells.length/16)},()=>[g()*cells.length|0,g()<.2]);
+  cells.forEach((c,i)=>{if(dist(i,core)<4)return;let best=1e9,w=false;sites.forEach(([s,k])=>{const d=dist(i,s);if(d<best){best=d;w=k}});if(w)c.b='water'});
+  // 2. Petites taches de forêt et de grotte, qui ne se touchent pas entre elles
+  const free=(i,b)=>cells[i].b==='plain'&&dist(i,core)>2&&near(i,1).every(j=>cells[j].b!==b);
+  for(let k=0;k<cells.length/8;k++){const b=k%5<3?'forest':'cave',patch=[],todo=[g()*cells.length|0],size=3+g()*5;
+    while(todo.length&&patch.length<size){const i=todo.splice(g()*todo.length|0,1)[0];if(patch.includes(i)||!free(i,b))continue;patch.push(i);todo.push(...near(i,1))}
+    if(patch.length>1)patch.forEach(i=>cells[i].b=b)}
+  // 3. Trois marais loin du Noyau, chacun avec un pylône atteignable
+  const ok=reach(),spots=[];
+  for(let gap=9;spots.length<3&&gap>1;gap--)for(let k=0;k<400&&spots.length<3;k++){const i=g()*cells.length|0,c=i%N,r=i/N|0;
+    if(c>0&&c<N-1&&r<ROWS-1&&ok.has(i)&&dist(i,core)>Math.min(8,gap+2)&&spots.every(s=>dist(s,i)>=gap))spots.push(i)}
+  spots.forEach(i=>{near(i,1).forEach(j=>cells[j].b='marsh');cells[i].pyl=true});
+  claim(core);
+  // La partie est déjà commencée : quelques avant-postes
+  (N>24?[-1,1,-1,1]:[-1,1]).forEach((s,k)=>{const i=near(k<2?core:posts[k-1],3).filter(j=>j!==core&&cells[j].b!=='water'&&!posts.includes(j)).sort((a,b)=>s*(b%N-a%N)+(b-a)/N*.8)[0];if(i!=null)claim(i)});
+  draw();
+}
+const pos=i=>[((i%N)+.5+((i/N|0)&1)/2)*S*R3,((i/N|0)*1.5+1)*S];
+const hexPath=(x,y,s)=>{cx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;cx.lineTo(x+s*Math.cos(a),y+s*Math.sin(a))}cx.closePath()};
+function draw(){
+  const d=devicePixelRatio||1;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,cv.width,cv.height);
+  cells.forEach((c,i)=>{const[x,y]=pos(i);hexPath(x,y,S);
+    if(!c.open){const v=182+c.t*14|0;cx.fillStyle=`rgb(${v},${v+7},${v+13})`;cx.fill();cx.strokeStyle=cx.fillStyle;cx.lineWidth=1;cx.stroke();return}
+    cx.fillStyle=COL[c.b];cx.fill();cx.strokeStyle='#3a3a33';cx.lineWidth=Math.max(1,S*.09);cx.stroke()});
+  posts.forEach((i,k)=>{const[x,y]=pos(i);hexPath(x,y,S*(k?.52:.74));cx.fillStyle=k?'#35312f':'#f0825a';cx.fill();if(!k){hexPath(x,y,S*.36);cx.fillStyle='#fff';cx.fill()}});
+  cells.forEach((c,i)=>{if(!c.pyl||!c.open)return;const[x,y]=pos(i);cx.beginPath();cx.moveTo(x,y-S*1.5);cx.lineTo(x+S*.5,y+S*.3);cx.lineTo(x,y+S*.6);cx.lineTo(x-S*.5,y+S*.3);cx.closePath();cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#211d1b';cx.lineWidth=2;cx.stroke()});
+  const[x,y]=pos(cur);hexPath(x,y,S*.9);cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();
+  const n=cells.filter(c=>c.pyl&&c.open).length,p=posts.length-1;
+  say(n===3?T(`Les 3 pylônes sont à vous, avec ${p} avant-postes.`,`All 3 pylons are yours, with ${p} outposts.`):T(`Pylônes : ${n} / 3. Avant-postes : ${p}.`,`Pylons: ${n} / 3. Outposts: ${p}.`));
+}
+const say=t=>{$('#say').textContent=t};
+function build(i){const c=cells[i];cur=i;
+  const why=!c.open?T('Cette case est dans le brouillard.','That tile is still in the fog.'):c.b==='water'?T('Pas sur l\'eau.','Not on water.'):posts.includes(i)?T('Cette case est déjà occupée.','That tile is already taken.'):'';
+  if(!why)claim(i);draw();if(why)say(why)}
+const at=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=0,m=1e9;cells.forEach((_,i)=>{const[p,q]=pos(i),d=(p-x)**2+(q-y)**2;if(d<m){m=d;best=i}});return best};
+cv.onclick=e=>build(at(e));
+cv.onpointermove=e=>{if(e.pointerType!=='mouse')return;const i=at(e);if(i!==cur){cur=i;draw()}};
+cv.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(m){e.preventDefault();const c=cur%N+m[0],r=(cur/N|0)+m[1];if(c>=0&&c<N&&r>=0&&r<ROWS){cur=r*N+c;draw()}}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();build(cur)}};
+const setSeed=v=>{seed=Math.min(99999,Math.max(1,Math.round(+v)||1));$('#seed').value=seed;make()};
+$('#seed').onchange=e=>setSeed(e.target.value);
+$('#again').onclick=()=>make();
+$('#fresh').onclick=()=>setSeed(1+Math.random()*99998);
+function size(){const W=cv.clientWidth,d=devicePixelRatio||1,n=Math.max(13,Math.min(38,Math.round(W/31)));if(!W)return;
+  S=W/((n+.5)*R3);const H=(ROWS*1.5+.5)*S;cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;if(n!==N){N=n;make()}else draw()}
+let lastW=0;
+const hexRO=new ResizeObserver(()=>{if(cv.clientWidth!==lastW){lastW=cv.clientWidth;size()}});hexRO.observe(cv);
+
+// Run du roguelite : mêmes règles que UUA_Game::MakeMapLevels
+const K={f:['Invasion','Invasion','#8fa7b8'],m:['Mutation','Mutation','#f0a566'],b:['Sanglante','Bloody','#f3ecea'],r:['Refuge','Refuge','#f5c542'],c:['Feu de camp','Campfire','#ff7b4a']};
+const sv=$('#run'),pick=a=>a[Math.random()*a.length|0];let run=[];
+const roll=()=>{run=[0,1,2].map(()=>{const total=6+(Math.random()*4|0),mid=total-3,p=[];for(let i=0;i<mid;i++)p.push(i%3===2||(mid%3===2&&i===mid-1)?pick(['m','b','r']):'f');return p})};
+function drawRun(){const W=sv.clientWidth,H=sv.clientHeight,tall=W<620;if(!W)return;
+  const steps=Math.max(...run.map(p=>p.length))+3,P=(s,l)=>tall?[26+(W-30)/3*l,34+(H-84)*s/(steps-1)]:[52+(W-104)*s/(steps-1),52+(H-118)*l/2];
+  let L='',D='';const node=(s,l,k)=>{const[x,y]=P(s,l);D+=`<path d="M${x} ${y-19}l16.5 9.5v19l-16.5 9.5-16.5-9.5v-19z" fill="${K[k][2]}"/><text ${tall?`x="${x+23}" y="${y+5}" style="text-anchor:start"`:`x="${x}" y="${y+37}"`}>${K[k][en?1:0]}</text>`;return[x,y]};
+  const line=(a,b)=>L+=`<path d="M${a}L${b}" stroke="#7fa08f" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  const a=node(0,1,'r'),z=node(steps-2,1,'c'),e=node(steps-1,1,'f');line(z,e);
+  run.forEach((p,l)=>{let q=a;p.forEach((k,i)=>{const n=node(i+1,l,k);line(q,n);q=n});line(q,z)});sv.innerHTML=L+D}
+$('#reroll').onclick=()=>{roll();drawRun()};roll();
+const runRO=new ResizeObserver(drawRun);runRO.observe(sv);
+
+// Contact et langue
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('thomas_dubleumortier@hotmail.com');b.textContent=T('Adresse copiée','Address copied')}catch{b.textContent=T('Sélectionnez l\'adresse ci-dessus','Select the address above')}};
+const tr=$$('[data-en]').map(n=>[n,n.innerHTML,n.dataset.en]);
+function setLang(v){en=v;document.documentElement.lang=en?'en':'fr';tr.forEach(([n,f,e])=>n.innerHTML=en?e:f);$('#lang').textContent=en?'Français':'English';$('#lang').lang=en?'fr':'en';vids.forEach(o=>label(o.v,o.b));if(N)draw();drawRun()}
+$('#lang').onclick=()=>{setLang(!en);try{localStorage.lang=en?'en':'fr'}catch{}};
+let saved='';try{saved=localStorage.lang||''}catch{}
+setLang(saved?saved==='en':!/^fr/i.test(navigator.language||'fr'));
+}
+</script>
+</body>
+</html>
